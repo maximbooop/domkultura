@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Админка | Дом культуры</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <main class="admin-page">
+      <section id="login-view" class="login-view">
+        <form id="login-form" class="login-card">
+          <h1>Вход в админку</h1>
+          <label>
+            <span>Логин</span>
+            <input type="text" name="username" placeholder="admin" required />
+          </label>
+          <label>
+            <span>Пароль</span>
+            <input type="password" name="password" placeholder="Введите пароль" required />
+          </label>
+          <button type="submit">Войти</button>
+          <p id="login-error" class="form-error" hidden>Неверный логин или пароль</p>
+        </form>
+      </section>
+
+      <section id="panel-view" class="panel-view" hidden>
+        <div class="panel-shell">
+          <header class="panel-header">
+            <div>
+              <h1>Управление сайтом</h1>
+              <p>Публикации, баннеры и ссылки для новостного сайта Дома культуры.</p>
+            </div>
+            <div class="panel-actions">
+              <a class="ghost-link" href="/" target="_blank" rel="noreferrer noopener">Открыть сайт</a>
+              <button id="logout-button" class="ghost-button" type="button">Выйти</button>
+            </div>
+          </header>
+
+          <div class="admin-grid">
+            <section class="editor-card">
+              <div class="editor-card__head">
+                <h2>Новый пост</h2>
+              </div>
+              <form id="post-form" class="post-form">
+                <label>
+                  <span>Заголовок</span>
+                  <input id="title-input" type="text" name="title" required />
+                </label>
+
+                <label>
+                  <span>Текст публикации</span>
+                  <textarea id="body-input" name="body" rows="6" required></textarea>
+                </label>
+
+                <div class="form-row">
+                  <label>
+                    <span>Дата и время публикации</span>
+                    <input id="published-at-input" type="datetime-local" name="published_at" />
+                  </label>
+                  <label>
+                    <span>Время прочтения, мин</span>
+                    <input id="read-time-input" type="number" name="read_time_minutes" min="1" value="3" />
+                  </label>
+                </div>
+
+                <label>
+                  <span>Ссылки на соцсети и материалы</span>
+                  <textarea
+                    id="links-input"
+                    name="links"
+                    rows="4"
+                    placeholder="ВКонтакте | https://vk.ru/kultura_shaigovo"
+                  ></textarea>
+                </label>
+
+                <label>
+                  <span>Фотографии</span>
+                  <input id="photos-input" type="file" name="photos" multiple accept="image/*" />
+                </label>
+
+                <div id="preview-list" class="preview-list"></div>
+                <p id="post-error" class="form-error" hidden></p>
+
+                <button id="submit-button" class="primary-button" type="submit">Опубликовать пост</button>
+              </form>
+            </section>
+
+            <section class="editor-card">
+              <div class="editor-card__head">
+                <h2>Главный баннер</h2>
+              </div>
+              <form id="banner-form" class="post-form">
+                <label>
+                  <span>Заголовок баннера</span>
+                  <input id="banner-title-input" type="text" name="title" required />
+                </label>
+
+                <label>
+                  <span>Текст</span>
+                  <textarea id="banner-text-input" name="text" rows="4" required></textarea>
+                </label>
+
+                <div class="form-row">
+                  <label>
+                    <span>Дата события</span>
+                    <input id="banner-date-input" type="datetime-local" name="event_date" />
+                  </label>
+                  <label>
+                    <span>Ссылка перехода</span>
+                    <input id="banner-link-input" type="text" name="link_url" placeholder="/posts/1 или https://..." />
+                  </label>
+                </div>
+
+                <label>
+                  <span>Фото баннера</span>
+                  <input id="banner-image-input" type="file" name="image" accept="image/*" />
+                </label>
+
+                <div id="banner-preview" class="preview-list"></div>
+                <p id="banner-error" class="form-error" hidden></p>
+
+                <button id="banner-submit-button" class="primary-button" type="submit">Добавить баннер</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="posts-admin-list">
+            <div class="posts-admin-list__head">
+              <h2>Опубликованные посты</h2>
+            </div>
+            <div id="admin-posts-list" class="posts-admin-list__items"></div>
+          </section>
+
+          <section class="posts-admin-list">
+            <div class="posts-admin-list__head">
+              <h2>Баннеры главной страницы</h2>
+            </div>
+            <div id="admin-banners-list" class="posts-admin-list__items"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/admin.js" defer></script>
+
+    <!-- Edit post modal -->
+    <div id="edit-modal" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <h2>Редактировать пост</h2>
+        <form id="edit-form" class="post-form">
+          <label>
+            <span>Заголовок</span>
+            <input id="edit-title-input" type="text" name="title" required />
+          </label>
+          <label>
+            <span>Текст публикации</span>
+            <textarea id="edit-body-input" name="body" rows="6" required></textarea>
+          </label>
+          <div class="form-row">
+            <label>
+              <span>Дата и время публикации</span>
+              <input id="edit-published-at-input" type="datetime-local" name="published_at" />
+            </label>
+            <label>
+              <span>Время прочтения, мин</span>
+              <input id="edit-read-time-input" type="number" name="read_time_minutes" min="1" value="3" />
+            </label>
+          </div>
+          <label>
+            <span>Ссылки на соцсети и материалы</span>
+            <textarea id="edit-links-input" name="links" rows="3" placeholder="ВКонтакте | https://vk.ru/kultura_shaigovo"></textarea>
+          </label>
+          <p id="edit-error" class="form-error" hidden></p>
+          <div class="modal-actions">
+            <button id="edit-cancel-button" class="ghost-button" type="button">Отмена</button>
+            <button id="edit-save-button" class="primary-button" type="submit">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

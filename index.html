@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дом культуры | Старошайгово</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="Дом культуры">
+          <span class="brand__title">Дом культуры</span>
+          <span class="brand__subtitle">с. Старошайгово</span>
+        </a>
+        <a
+          class="vk-link"
+          href="https://vk.ru/kultura_shaigovo"
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label="Открыть сообщество ВКонтакте"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3.7 7.5c.16 7.56 4.09 12.11 10.97 12.11h.39v-4.33c2.44.24 4.27 2 5.01 4.33H23c-.95-3.47-3.43-5.39-4.97-6.13 1.54-.89 3.69-3.04 4.2-5.98h-2.7c-.66 2.38-2.64 4.53-4.47 4.74V7.5h-2.7v8.3c-1.86-.46-4.2-2.77-4.31-8.3H3.7Z"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero-banners">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Афиша и события</p>
+            <h1>Главные события Дома культуры</h1>
+          </div>
+        </div>
+        <div id="banners-container" class="banner-grid" aria-live="polite">
+          <div class="banner-skeleton"></div>
+          <div class="banner-skeleton"></div>
+        </div>
+      </section>
+
+      <section class="news-feed">
+        <div class="section-head section-head--compact">
+          <div>
+            <p class="section-kicker">Новости</p>
+            <h2>Свежие публикации</h2>
+          </div>
+        </div>
+        <section id="posts-container" aria-live="polite">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">© Дом культуры с. Старошайгово</footer>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>

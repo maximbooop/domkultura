@@ -1,0 +1,5 @@
+node_modules/
+uploads/*
+!uploads/.gitkeep
+kultdom.db
+.DS_Store
